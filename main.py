@@ -10,14 +10,14 @@ try:
     from instaloader import *
     from phonenumbers import carrier, geocoder, timezone
     
-# this when user forget to install some modules
-except ModuleNotFoundError:
-    import time, sys, subprocess
-    print('[!] Collector need installed some modules')
-    time.sleep(2)
-    print('[!] Installing modules...')
-    subprocess.run(['pip', 'install', '-r', 'requirements.txt'])
-    sys.exit()
+# Forma correcta de manejar módulos faltantes
+except ModuleNotFoundError as e:
+    import sys
+    print(f"\n[!] Error: Te falta un módulo necesario para ejecutar Collector.")
+    print(f"[!] Detalle del sistema: {e}")
+    print("[!] Por favor, asegúrate de activar tu entorno virtual y ejecuta:")
+    print("    pip install -r requirements.txt\n")
+    sys.exit(1)
 
 parser = argparse.ArgumentParser()
 parser.add_argument('-n', '--number', type=str, help='do information gathering phone numbers')
@@ -37,7 +37,7 @@ class Collector:
 
     # this for banner collector
     def Banner(self):
-        print("""
+        print(r"""
            _ _           _
   ___ ___ | | | ___  ___| |_ ___  _ __
  / __/ _ \| | |/ _ \/ __| __/ _ \| '__|
